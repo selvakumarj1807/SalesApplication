@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesApplication — Sales Portal</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="userAssets/css/style.css">
+
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="show">
+    <div class="auth-wrap">
+      <div class="auth-left">
+        <div class="auth-hero-text">
+          <h1>Welcome<br>Back, Seller</h1>
+          <p>Your dashboard, your deals, your points — all in one powerful workspace.</p>
+          <div class="auth-features">
+            <div class="auth-feature">
+              <div class="auth-feature-icon"><i class="fas fa-gauge-high"></i></div>Real-time sales dashboard
+            </div>
+            <div class="auth-feature">
+              <div class="auth-feature-icon"><i class="fas fa-box-open"></i></div>Browse &amp; pitch products
+            </div>
+            <div class="auth-feature">
+              <div class="auth-feature-icon"><i class="fas fa-chart-line"></i></div>Track your performance
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-brand">
+          <div class="brand-icon-light"><i class="fas fa-bolt"></i></div>
+          <div class="brand-name-light">Sales<span>App</span></div>
+        </div>
+        <div class="auth-card">
+          <h2>Sign In</h2>
+          <p class="sub">Access your sales portal</p>
+          <div class="field-group"><label>Email Address</label>
+            <div class="field-input"><i class="fas fa-envelope"></i><input type="email" placeholder="marcus@email.com"
+                value="marcus@email.com"></div>
+          </div>
+          <div class="field-group"><label>Password</label>
+            <div class="field-input"><i class="fas fa-lock"></i><input type="password" placeholder="••••••••"
+                value="password"></div>
+          </div>
+          <button class="btn-primary" onclick="doLogin()"><i class="fas fa-arrow-right-to-bracket"
+              style="margin-right:8px"></i>Sign In
+          </button>
+          <div class="auth-switch">New here? <a href="sales-signup.html">Create an account</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function doLogin() {
+      // You can add validation here if needed
+
+      // Redirect to dashboard page
+      window.location.href = "sales-dashboard.html";
+    }
+  </script>
+</body>
+
+</html>

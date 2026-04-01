@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesApplication — Sales Portal</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="userAssets/css/style.css">
+
+</head>
+
+<body>
+
+  <!-- SIGNUP PAGE -->
+  <div id="signup-page" class="show">
+    <div class="auth-wrap">
+      <div class="auth-left">
+        <div class="auth-hero-text">
+          <h1>Join the<br>Sales Revolution</h1>
+          <p>Earn points, close deals, and climb the leaderboard with every sale you make.</p>
+          <div class="auth-features">
+            <div class="auth-feature">
+              <div class="auth-feature-icon"><i class="fas fa-star"></i></div>Earn points on every sale
+            </div>
+            <div class="auth-feature">
+              <div class="auth-feature-icon"><i class="fas fa-users"></i></div>Refer friends and earn more
+            </div>
+            <div class="auth-feature">
+              <div class="auth-feature-icon"><i class="fas fa-trophy"></i></div>Climb the leaderboard
+            </div>
+            <div class="auth-feature">
+              <div class="auth-feature-icon"><i class="fas fa-phone-flip"></i></div>Manage callback requests
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-brand">
+          <div class="brand-icon-light"><i class="fas fa-bolt"></i></div>
+          <div class="brand-name-light">Sales<span>App</span></div>
+        </div>
+        <div class="auth-card">
+          <h2>Create Account</h2>
+          <p class="sub">Start your sales journey today</p>
+          <div class="form-row-auth">
+            <div class="field-group"><label>First Name</label>
+              <div class="field-input"><i class="fas fa-user"></i><input id="su-fname" placeholder="Marcus"></div>
+            </div>
+            <div class="field-group"><label>Last Name</label>
+              <div class="field-input"><i class="fas fa-user"></i><input id="su-lname" placeholder="Johnson"></div>
+            </div>
+          </div>
+          <div class="field-group"><label>Email Address</label>
+            <div class="field-input"><i class="fas fa-envelope"></i><input id="su-email" type="email"
+                placeholder="marcus@email.com"></div>
+          </div>
+          <div class="field-group"><label>Phone Number</label>
+            <div class="field-input"><i class="fas fa-phone"></i><input id="su-phone" placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+          <div class="field-group"><label>Referral Code (optional)</label>
+            <div class="field-input"><i class="fas fa-gift"></i><input id="su-ref" placeholder="e.g. REF-SARAH22"></div>
+          </div>
+          <div class="form-row-auth">
+            <div class="field-group"><label>Password</label>
+              <div class="field-input"><i class="fas fa-lock"></i><input id="su-pass" type="password"
+                  placeholder="••••••••"></div>
+            </div>
+            <div class="field-group"><label>Confirm</label>
+              <div class="field-input"><i class="fas fa-lock"></i><input id="su-pass2" type="password"
+                  placeholder="••••••••"></div>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="doSignup()"><i class="fas fa-rocket" style="margin-right:8px"></i>Create
+            Account</button>
+          <div class="auth-switch">Already have an account? <a href="sales-login.html">Sign In</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body>
+
+</html>

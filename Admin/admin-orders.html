@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesApplication — Admin Portal</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="adminCss.css">
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" style="display:none;">
+    <div class="login-wrap">
+      <div class="login-left">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:60px;position:relative;z-index:1">
+          <div class="brand-icon"><i class="fas fa-bolt"></i></div>
+          <div class="brand-name">Sales<span>App</span></div>
+        </div>
+        <div class="login-card">
+          <h1>Admin Portal</h1>
+          <p>Sign in to manage your sales ecosystem</p>
+          <div class="field-group">
+            <label>Email Address</label>
+            <div class="field-input"><i class="fas fa-envelope"></i><input type="email"
+                placeholder="admin@SalesApplication.com" value="admin@SalesApplication.com"></div>
+          </div>
+          <div class="field-group">
+            <label>Password</label>
+            <div class="field-input"><i class="fas fa-lock"></i><input type="password" placeholder="••••••••"
+                value="password"></div>
+          </div>
+          <button class="btn-primary" onclick="doLogin()"><i class="fas fa-arrow-right-to-bracket"
+              style="margin-right:8px"></i>Sign In to Admin</button>
+          <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text3)">Forgot password? <a href="#"
+              style="color:var(--accent);text-decoration:none">Reset here</a></p>
+        </div>
+      </div>
+      <div class="login-right">
+        <p class="login-tagline">Manage your<br><span>sales force</span> from<br>one powerful hub</p>
+        <div class="login-stats">
+          <div class="stat-card">
+            <div class="val">142</div>
+            <div class="lbl">Sales Persons</div>
+          </div>
+          <div class="stat-card">
+            <div class="val">$2.4M</div>
+            <div class="lbl">Total Revenue</div>
+          </div>
+          <div class="stat-card">
+            <div class="val">3,891</div>
+            <div class="lbl">Products Sold</div>
+          </div>
+          <div class="stat-card">
+            <div class="val">98%</div>
+            <div class="lbl">Uptime</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" style="display:block;">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon" style="width:32px;height:32px;font-size:14px;border-radius:8px"><i
+            class="fas fa-bolt"></i></div>
+        <span class="sidebar-brand">Sales<span>App</span></span>
+        <span class="sidebar-badge">ADMIN</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <div class="nav-item active" onclick="navigate('dashboard')"><i class="fas fa-gauge-high"></i> Dashboard</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Team</div>
+          <div class="nav-item" onclick="navigate('add-salesperson')"><i class="fas fa-user-plus"></i> Add Sales Person
+          </div>
+          <div class="nav-item" onclick="navigate('manage-salesperson')"><i class="fas fa-users-gear"></i> Manage Sales
+            Persons</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Products</div>
+          <div class="nav-item" onclick="navigate('add-product')"><i class="fas fa-plus-square"></i> Add Product</div>
+          <div class="nav-item" onclick="navigate('manage-product')"><i class="fas fa-boxes-stacked"></i> Manage
+            Products</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Operations</div>
+          <div class="nav-item" onclick="navigate('orders')"><i class="fas fa-bag-shopping"></i> Orders <span
+              class="nav-badge" id="orders-badge">12</span></div>
+          <div class="nav-item" onclick="navigate('callbacks')"><i class="fas fa-phone-flip"></i> Callbacks <span
+              class="nav-badge" id="callbacks-badge">7</span></div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Account</div>
+          <div class="nav-item" onclick="navigate('profile')"><i class="fas fa-circle-user"></i> Admin Profile</div>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-profile-mini" onclick="navigate('profile')">
+          <div class="avatar">AD</div>
+          <div style="flex:1;overflow:hidden">
+            <div class="avatar-name">Alex Donovan</div>
+            <div class="avatar-role">Super Admin</div>
+          </div>
+          <i class="fas fa-chevron-right" style="color:var(--text3);font-size:11px"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="hamburger" id="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+      <span class="header-title" id="header-title">Dashboard</span>
+      <div class="header-spacer"></div>
+      <div class="header-search">
+        <i class="fas fa-magnifying-glass" style="color:var(--text3);font-size:13px"></i>
+        <input type="text" placeholder="Search anything…" oninput="globalSearch(this.value)">
+      </div>
+      <div class="header-btn" onclick="showToast('No new notifications','success')" style="position:relative">
+        <i class="fas fa-bell"></i>
+        <span class="notif-dot"></span>
+      </div>
+      <div class="header-btn" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i></div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- ORDERS -->
+      <div class="page active" id="page-orders">
+        <div class="card">
+          <div
+            style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+            <div>
+              <div class="card-title">All Orders</div>
+              <div class="card-sub">1,284 total orders</div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <select id="order-status-filter" onchange="filterAdminOrders(this.value)"
+                style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none">
+                <option value="">All Status</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <button class="btn btn-outline" onclick="exportOrders()"><i class="fas fa-download"></i> Export</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Sales Person</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody">
+                <tr data-status="completed">
+                  <td style="color:var(--text3);font-size:12px">#ORD-1042</td>
+                  <td>James Donovan</td>
+                  <td>SalesCRM Pro</td>
+                  <td>Marcus Johnson</td>
+                  <td style="font-weight:700;color:var(--accent)">$299</td>
+                  <td>Mar 28</td>
+                  <td><span class="badge completed">Completed</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Order details opened','success')"><i
+                        class="fas fa-eye"></i></button></td>
+                </tr>
+                <tr data-status="completed">
+                  <td style="color:var(--text3);font-size:12px">#ORD-1041</td>
+                  <td>Li Wei</td>
+                  <td>DataSync AI</td>
+                  <td>Ryan Lee</td>
+                  <td style="font-weight:700;color:var(--accent)">$149</td>
+                  <td>Mar 27</td>
+                  <td><span class="badge completed">Completed</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Order details opened','success')"><i
+                        class="fas fa-eye"></i></button></td>
+                </tr>
+                <tr data-status="pending">
+                  <td style="color:var(--text3);font-size:12px">#ORD-1040</td>
+                  <td>Priya Rajan</td>
+                  <td>AutoFlow Pro</td>
+                  <td>Sarah Kim</td>
+                  <td style="font-weight:700;color:var(--accent)">$199</td>
+                  <td>Mar 26</td>
+                  <td><span class="badge pending">Pending</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Order details opened','success')"><i
+                        class="fas fa-eye"></i></button></td>
+                </tr>
+                <tr data-status="cancelled">
+                  <td style="color:var(--text3);font-size:12px">#ORD-1039</td>
+                  <td>Tom Keller</td>
+                  <td>ReportBuilder X</td>
+                  <td>Anita Patel</td>
+                  <td style="font-weight:700;color:var(--red)">$99</td>
+                  <td>Mar 25</td>
+                  <td><span class="badge cancelled">Cancelled</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Order details opened','success')"><i
+                        class="fas fa-eye"></i></button></td>
+                </tr>
+                <tr data-status="completed">
+                  <td style="color:var(--text3);font-size:12px">#ORD-1038</td>
+                  <td>Amira Mansour</td>
+                  <td>SalesCRM Pro</td>
+                  <td>Marcus Johnson</td>
+                  <td style="font-weight:700;color:var(--accent)">$299</td>
+                  <td>Mar 24</td>
+                  <td><span class="badge completed">Completed</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="showToast('Order details opened','success')"><i
+                        class="fas fa-eye"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div
+            style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;gap:10px">
+            <span style="font-size:13px;color:var(--text2)">Showing 5 of 1,284</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-outline btn-sm"><i class="fas fa-chevron-left"></i></button>
+              <button class="btn btn-accent btn-sm">1</button>
+              <button class="btn btn-outline btn-sm">2</button>
+              <button class="btn btn-outline btn-sm">3</button>
+              <button class="btn btn-outline btn-sm"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </main>
+  </div>
+
+
+  <!-- SP VIEW MODAL -->
+  <div class="overlay" id="sp-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="sp-modal-title">Sales Person Details</div>
+        <button class="modal-close" onclick="closeSPModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="sp-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><i class="fas fa-circle-check"></i> <span id="toast-msg">Done</span></div>
+
+
+  <script src="adminJs.js"></script>
+</body>
+
+</html>

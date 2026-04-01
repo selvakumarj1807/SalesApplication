@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesApplication — Sales Portal</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="userAssets/css/style.css">
+
+  </head>
+
+<body>
+
+
+  <!-- MAIN APP -->
+  <div id="app" style="display:block;">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon-light" style="width:32px;height:32px;font-size:14px;border-radius:8px;"><i
+            class="fas fa-bolt"></i></div>
+        <span class="sidebar-brand" style="font-size:16px">Sales<span style="color:var(--accent)">App</span></span>
+        <span class="sidebar-badge">PRO</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-label">Overview</div>
+          <div class="nav-item active" onclick="navigate('dashboard')"><i class="fas fa-gauge-high"></i> Dashboard</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Sales</div>
+          <div class="nav-item" onclick="navigate('products')"><i class="fas fa-box-open"></i> Browse Products</div>
+          <div class="nav-item" onclick="navigate('callbacks')"><i class="fas fa-phone-flip"></i> My Callbacks <span
+              class="nav-badge" id="cb-badge">3</span></div>
+          <div class="nav-item" onclick="navigate('orders')"><i class="fas fa-bag-shopping"></i> My Orders</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Rewards</div>
+          <div class="nav-item" onclick="navigate('points')"><i class="fas fa-star"></i> My Points</div>
+          <div class="nav-item" onclick="navigate('referral')"><i class="fas fa-share-nodes"></i> Refer a Friend</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Account</div>
+          <div class="nav-item" onclick="navigate('profile')"><i class="fas fa-circle-user"></i> My Profile</div>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-mini" onclick="navigate('profile')">
+          <div class="avatar">MJ</div>
+          <div class="avatar-info">
+            <div class="name">Marcus Johnson</div>
+            <div class="role">Sales Person</div>
+          </div>
+          <i class="fas fa-chevron-right" style="color:var(--text3);font-size:11px;margin-left:auto"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="hamburger" id="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+      <span class="header-title" id="header-title">Dashboard</span>
+      <div class="header-spacer"></div>
+      <div class="points-badge"><i class="fas fa-star"></i><span id="header-pts">1,420</span> pts</div>
+      <div class="header-btn" onclick="toggleNotif()" style="position:relative">
+        <i class="fas fa-bell"></i>
+        <span class="notif-dot" id="notif-dot"></span>
+      </div>
+      <div class="header-btn" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i></div>
+    </header>
+
+    <!-- NOTIFICATION PANEL -->
+    <div class="notif-panel" id="notif-panel">
+      <div
+        style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px">Notifications</span>
+        <button style="background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;font-weight:600"
+          onclick="markAllRead()">Mark all read</button>
+      </div>
+      <div class="notif-item">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div
+            style="width:34px;height:34px;border-radius:8px;background:rgba(16,185,129,.1);color:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600">Sale confirmed!</div>
+            <div style="font-size:12px;color:var(--text2)">SalesCRM Pro sold to James D.</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:3px">2h ago</div>
+          </div>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div
+            style="width:34px;height:34px;border-radius:8px;background:rgba(245,158,11,.1);color:var(--yellow);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i class="fas fa-star"></i>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600">+200 pts earned</div>
+            <div style="font-size:12px;color:var(--text2)">Referral bonus from Sarah K.</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:3px">Yesterday</div>
+          </div>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <div
+            style="width:34px;height:34px;border-radius:8px;background:rgba(99,102,241,.1);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i class="fas fa-phone-flip"></i>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600">Callback scheduled</div>
+            <div style="font-size:12px;color:var(--text2)">Tom Bradley · AutoFlow Pro</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:3px">Mar 27</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="stats-row">
+          <div class="stat-tile indigo">
+            <div class="stat-tile-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-tile-val">$14,200</div>
+            <div class="stat-tile-lbl">Total Sales</div>
+            <div class="stat-tile-change up"><i class="fas fa-arrow-trend-up"></i> +$1,200 this week</div>
+          </div>
+          <div class="stat-tile green">
+            <div class="stat-tile-icon"><i class="fas fa-bag-shopping"></i></div>
+            <div class="stat-tile-val">47</div>
+            <div class="stat-tile-lbl">Orders Closed</div>
+            <div class="stat-tile-change up"><i class="fas fa-arrow-trend-up"></i> +5 this week</div>
+          </div>
+          <div class="stat-tile yellow">
+            <div class="stat-tile-icon"><i class="fas fa-star"></i></div>
+            <div class="stat-tile-val">1,420</div>
+            <div class="stat-tile-lbl">Points Earned</div>
+            <div class="stat-tile-change up"><i class="fas fa-arrow-trend-up"></i> +200 this week</div>
+          </div>
+          <div class="stat-tile orange">
+            <div class="stat-tile-icon"><i class="fas fa-share-nodes"></i></div>
+            <div class="stat-tile-val">11</div>
+            <div class="stat-tile-lbl">Referrals Made</div>
+            <div class="stat-tile-change up"><i class="fas fa-arrow-trend-up"></i> +2 this week</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <div class="card-title">Recent Activity</div>
+              <button class="btn btn-outline btn-sm" onclick="navigate('orders')">View All</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div
+                style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface2);border-radius:var(--radius-sm)">
+                <div
+                  style="width:36px;height:36px;border-radius:10px;background:rgba(16,185,129,.1);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:600">Sold SalesCRM Pro</div>
+                  <div style="font-size:11px;color:var(--text3)">to James D. · +100 pts</div>
+                </div>
+                <div style="font-size:12px;color:var(--text3);white-space:nowrap">2h ago</div>
+              </div>
+              <div
+                style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface2);border-radius:var(--radius-sm)">
+                <div
+                  style="width:36px;height:36px;border-radius:10px;background:rgba(245,158,11,.1);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">
+                  <i class="fas fa-star"></i>
+                </div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:600">Referral Bonus Received</div>
+                  <div style="font-size:11px;color:var(--text3)">Sarah signed up via your link · +200 pts</div>
+                </div>
+                <div style="font-size:12px;color:var(--text3);white-space:nowrap">Yesterday</div>
+              </div>
+              <div
+                style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface2);border-radius:var(--radius-sm)">
+                <div
+                  style="width:36px;height:36px;border-radius:10px;background:rgba(99,102,241,.1);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">
+                  <i class="fas fa-phone-flip"></i>
+                </div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:600">Callback Scheduled</div>
+                  <div style="font-size:11px;color:var(--text3)">Tom Bradley · AutoFlow Pro</div>
+                </div>
+                <div style="font-size:12px;color:var(--text3);white-space:nowrap">Mar 27</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:16px">Leaderboard Rank</div>
+            <div style="text-align:center;padding:16px 0;margin-bottom:16px">
+              <div style="font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--accent)">#4</div>
+              <div style="font-size:13px;color:var(--text2)">out of 142 sales persons</div>
+            </div>
+            <div class="lb-item"><span class="lb-rank gold">🥇</span>
+              <div class="avatar"
+                style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#f59e0b,#ef4444)">AK
+              </div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">Alice Kim</div>
+              </div><span class="lb-points">2,840 pts</span>
+            </div>
+            <div class="lb-item"><span class="lb-rank silver">🥈</span>
+              <div class="avatar"
+                style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,#6366f1,#06b6d4)">RP
+              </div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">Raj Patel</div>
+              </div><span class="lb-points">2,210 pts</span>
+            </div>
+            <div class="lb-item"><span class="lb-rank bronze">🥉</span>
+              <div class="avatar"
+                style="width:28px;height:28px;font-size:10px;background:linear-gradient(135deg,var(--green),#06b6d4)">DW
+              </div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">Dan Wei</div>
+              </div><span class="lb-points">1,880 pts</span>
+            </div>
+            <div class="lb-item" style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2)"><span
+                class="lb-rank" style="color:var(--accent)">4</span>
+              <div class="avatar" style="width:28px;height:28px;font-size:10px">MJ</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:700;color:var(--accent)">You</div>
+              </div><span class="lb-points">1,420 pts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </main>
+  </div>
+
+
+  <!-- CALLBACK MODAL -->
+  <div class="overlay" id="callback-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">New Callback Request</div>
+        <button class="modal-close" onclick="closeCallbackModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="form-group" style="margin-bottom:16px"><label>Customer Name</label><input
+          placeholder="e.g. John Smith" id="cb-cust"></div>
+      <div class="form-group" style="margin-bottom:16px"><label>Phone Number</label><input placeholder="+1 555 000 0000"
+          id="cb-phone"></div>
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Product</label>
+        <select id="cb-product">
+          <option>SalesCRM Pro ($299)</option>
+          <option>DataSync AI ($149)</option>
+          <option>AutoFlow Pro ($199)</option>
+          <option>ReportBuilder X ($99)</option>
+          <option>SupportDesk Elite ($249)</option>
+          <option>FinTrack Pro ($179)</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:16px"><label>Notes</label><textarea
+          placeholder="Add any relevant notes…" id="cb-notes" style="min-height:80px"></textarea></div>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button class="btn btn-accent" style="flex:1;justify-content:center" onclick="addCallback()"><i
+            class="fas fa-plus"></i> Add Callback</button>
+        <button class="btn btn-outline" onclick="closeCallbackModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><i class="fas fa-circle-check"></i> <span id="toast-msg">Done</span></div>
+
+  <script src="userAssets/js/script.js"></script>
+
+  </body>
+
+</html>
