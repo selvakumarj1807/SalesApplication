@@ -1,23 +1,34 @@
 :root {
     --bg: #f7f8fc;
     --surface: #ffffff;
-    --surface2: #f1f3f9;
-    --surface3: #e8ecf5;
-    --border: #e2e6f0;
-    --accent: #6366f1;
-    --accent2: #818cf8;
-    --accent-glow: rgba(99, 102, 241, 0.1);
+    --surface2: #fff4e6;
+    --surface3: #ffe8cc;
+
+    --border: #f3d2a2;
+
+    /* 🔶 Main Accent (Updated) */
+    --accent: #f89a15;
+    --accent2: #ffb347;
+    --accent-glow: rgba(248, 154, 21, 0.15);
+
+    /* 📝 Text Colors */
     --text: #111827;
     --text2: #4b5563;
     --text3: #9ca3af;
+
+    /* ✅ Status Colors */
     --green: #10b981;
     --red: #ef4444;
     --blue: #3b82f6;
     --purple: #8b5cf6;
     --yellow: #f59e0b;
-    --orange: #f97316;
+    --orange: #f89a15;
+
+    /* 📐 Layout */
     --sidebar-w: 260px;
     --header-h: 64px;
+
+    /* 🔘 Radius */
     --radius: 14px;
     --radius-sm: 8px;
 }
@@ -74,7 +85,7 @@ body {
     justify-content: center;
     align-items: center;
     padding: 60px 40px;
-    background: linear-gradient(135deg, #1e1b4b, #312e81, #4c1d95);
+    background: linear-gradient(135deg, #f89a15, #ffb347, #ffd8a8);
     position: relative;
     overflow: hidden
 }
@@ -107,7 +118,7 @@ body {
 }
 
 .auth-hero-text h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 36px;
     font-weight: 800;
     line-height: 1.2;
@@ -179,7 +190,7 @@ body {
 }
 
 .brand-name-light {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 22px;
     font-weight: 800;
     color: var(--text)
@@ -195,7 +206,7 @@ body {
 }
 
 .auth-card h2 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 26px;
     font-weight: 700;
     margin-bottom: 6px
@@ -319,7 +330,7 @@ body {
 }
 
 .sidebar-brand {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 18px;
     font-weight: 800
 }
@@ -440,7 +451,7 @@ body {
 }
 
 .header-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 18px;
     font-weight: 700
 }
@@ -460,7 +471,7 @@ body {
 }
 
 .points-badge span {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     font-weight: 800;
     color: var(--accent)
@@ -586,7 +597,7 @@ body {
 }
 
 .stat-tile-val {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 26px;
     font-weight: 800;
     margin-bottom: 4px
@@ -617,7 +628,7 @@ body {
 }
 
 .card-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 4px
@@ -860,7 +871,7 @@ tbody td {
 }
 
 .product-card-name {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 6px
@@ -882,7 +893,7 @@ tbody td {
 .product-price {
     font-size: 20px;
     font-weight: 800;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     color: var(--accent)
 }
 
@@ -933,7 +944,7 @@ tbody td {
 
 /* POINTS */
 .points-hero {
-    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    background: linear-gradient(135deg, var(--accent), var(--purple));
     border-radius: var(--radius);
     padding: 32px;
     color: #fff;
@@ -953,7 +964,7 @@ tbody td {
 }
 
 .points-big {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 52px;
     font-weight: 800;
     line-height: 1
@@ -980,7 +991,7 @@ tbody td {
     border: 1px solid rgba(255, 255, 255, .3);
     border-radius: var(--radius-sm);
     padding: 12px 20px;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 22px;
     font-weight: 800;
     letter-spacing: 4px;
@@ -995,8 +1006,7 @@ tbody td {
 
 /* PROFILE */
 .profile-cover {
-    height: 150px;
-    background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+    background: linear-gradient(135deg, var(--accent), var(--purple));
     border-radius: var(--radius) var(--radius) 0 0;
     position: relative;
     overflow: hidden
@@ -1134,7 +1144,7 @@ tbody td {
 .lb-rank {
     width: 28px;
     text-align: center;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     font-weight: 800;
     color: var(--text2)
@@ -1194,7 +1204,7 @@ tbody td {
 }
 
 .modal-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 20px;
     font-weight: 700
 }
@@ -1255,7 +1265,7 @@ tbody td {
 }
 
 .page-header h2 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 20px;
     font-weight: 700
 }

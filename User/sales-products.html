@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SalesApplication — Sales Portal</title>
+  <title>SalesApplication</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  
+
   <link rel="stylesheet" href="userAssets/css/style.css">
 
-  </head>
+</head>
 
 <body>
 
@@ -129,7 +129,8 @@
     <main class="main">
       <!-- PRODUCTS -->
       <div class="page active" id="page-products">
-        <div class="page active">
+        <div class="page active"
+          style="margin: 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px">
           <div>
             <h2>Product Catalog</h2>
             <p>48 software products available to sell</p>
@@ -154,7 +155,7 @@
               <div class="product-card-name">SalesCRM Pro</div>
               <div class="product-card-desc">Advanced CRM platform with AI-powered insights and pipeline management.
               </div>
-              <div class="product-card-footer"><span class="product-price">$299</span><span class="product-pts"><i
+              <div class="product-card-footer"><span class="product-price">₹299</span><span class="product-pts"><i
                     class="fas fa-star"></i> +100 pts/sale</span></div>
               <button class="btn btn-accent btn-sm" style="width:100%;margin-top:12px;justify-content:center"
                 onclick="event.stopPropagation();requestCallback('SalesCRM Pro')"><i class="fas fa-phone-flip"></i>
@@ -166,7 +167,7 @@
             <div class="product-card-body">
               <div class="product-card-name">DataSync AI</div>
               <div class="product-card-desc">Real-time data synchronization with AI-powered anomaly detection.</div>
-              <div class="product-card-footer"><span class="product-price">$149</span><span class="product-pts"><i
+              <div class="product-card-footer"><span class="product-price">₹149</span><span class="product-pts"><i
                     class="fas fa-star"></i> +50 pts/sale</span></div>
               <button class="btn btn-accent btn-sm" style="width:100%;margin-top:12px;justify-content:center"
                 onclick="event.stopPropagation();requestCallback('DataSync AI')"><i class="fas fa-phone-flip"></i>
@@ -178,7 +179,7 @@
             <div class="product-card-body">
               <div class="product-card-name">AutoFlow Pro</div>
               <div class="product-card-desc">Workflow automation with drag-and-drop builder and 200+ integrations.</div>
-              <div class="product-card-footer"><span class="product-price">$199</span><span class="product-pts"><i
+              <div class="product-card-footer"><span class="product-price">₹199</span><span class="product-pts"><i
                     class="fas fa-star"></i> +70 pts/sale</span></div>
               <button class="btn btn-accent btn-sm" style="width:100%;margin-top:12px;justify-content:center"
                 onclick="event.stopPropagation();requestCallback('AutoFlow Pro')"><i class="fas fa-phone-flip"></i>
@@ -191,7 +192,7 @@
             <div class="product-card-body">
               <div class="product-card-name">ReportBuilder X</div>
               <div class="product-card-desc">Automated reporting suite with beautiful templates and PDF export.</div>
-              <div class="product-card-footer"><span class="product-price">$99</span><span class="product-pts"><i
+              <div class="product-card-footer"><span class="product-price">₹99</span><span class="product-pts"><i
                     class="fas fa-star"></i> +35 pts/sale</span></div>
               <button class="btn btn-accent btn-sm" style="width:100%;margin-top:12px;justify-content:center"
                 onclick="event.stopPropagation();requestCallback('ReportBuilder X')"><i class="fas fa-phone-flip"></i>
@@ -204,7 +205,7 @@
               <div class="product-card-name">SupportDesk Elite</div>
               <div class="product-card-desc">Customer support platform with AI ticketing and live chat integration.
               </div>
-              <div class="product-card-footer"><span class="product-price">$249</span><span class="product-pts"><i
+              <div class="product-card-footer"><span class="product-price">₹249</span><span class="product-pts"><i
                     class="fas fa-star"></i> +85 pts/sale</span></div>
               <button class="btn btn-accent btn-sm" style="width:100%;margin-top:12px;justify-content:center"
                 onclick="event.stopPropagation();requestCallback('SupportDesk Elite')"><i class="fas fa-phone-flip"></i>
@@ -217,7 +218,7 @@
             <div class="product-card-body">
               <div class="product-card-name">FinTrack Pro</div>
               <div class="product-card-desc">Financial analytics and forecasting for modern sales teams.</div>
-              <div class="product-card-footer"><span class="product-price">$179</span><span class="product-pts"><i
+              <div class="product-card-footer"><span class="product-price">₹179</span><span class="product-pts"><i
                     class="fas fa-star"></i> +60 pts/sale</span></div>
               <button class="btn btn-accent btn-sm" style="width:100%;margin-top:12px;justify-content:center"
                 onclick="event.stopPropagation();requestCallback('FinTrack Pro')"><i class="fas fa-phone-flip"></i>
@@ -246,12 +247,12 @@
       <div class="form-group" style="margin-bottom:16px">
         <label>Product</label>
         <select id="cb-product">
-          <option>SalesCRM Pro ($299)</option>
-          <option>DataSync AI ($149)</option>
-          <option>AutoFlow Pro ($199)</option>
-          <option>ReportBuilder X ($99)</option>
-          <option>SupportDesk Elite ($249)</option>
-          <option>FinTrack Pro ($179)</option>
+          <option>SalesCRM Pro (₹299)</option>
+          <option>DataSync AI (₹149)</option>
+          <option>AutoFlow Pro (₹199)</option>
+          <option>ReportBuilder X (₹99)</option>
+          <option>SupportDesk Elite (₹249)</option>
+          <option>FinTrack Pro (₹179)</option>
         </select>
       </div>
       <div class="form-group" style="margin-bottom:16px"><label>Notes</label><textarea
@@ -269,6 +270,6 @@
 
   <script src="userAssets/js/script.js"></script>
 
-  </body>
+</body>
 
 </html>

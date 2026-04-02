@@ -2,262 +2,666 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SalesApplication — Sales Portal</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  
-  <link rel="stylesheet" href="userAssets/css/style.css">
-
-  </head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesApplication</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="userAssets/css/style.css">
+    <style>
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .pagination button {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .pagination button.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        @media (max-width: 768px) {
+            .pagination {
+                gap: 5px;
+            }
+            .pagination button {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
 
 <body>
 
+    <!-- MAIN APP -->
+    <div id="app" style="display:block;">
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
 
-  <!-- MAIN APP -->
-  <div id="app" style="display:block;">
-    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-icon-light" style="width:32px;height:32px;font-size:14px;border-radius:8px;"><i
+                        class="fas fa-bolt"></i></div>
+                <span class="sidebar-brand" style="font-size:16px">Sales<span
+                        style="color:var(--accent)">App</span></span>
+                <span class="sidebar-badge">PRO</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-label">Overview</div>
+                    <div class="nav-item active" onclick="navigate('dashboard')"><i class="fas fa-gauge-high"></i>
+                        Dashboard</div>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-label">Sales</div>
+                    <div class="nav-item" onclick="navigate('products')"><i class="fas fa-box-open"></i> Browse Products
+                    </div>
+                    <div class="nav-item" onclick="navigate('callbacks')"><i class="fas fa-phone-flip"></i> My Callbacks
+                        <span class="nav-badge" id="cb-badge">3</span></div>
+                    <div class="nav-item" onclick="navigate('orders')"><i class="fas fa-bag-shopping"></i> My Orders
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-label">Rewards</div>
+                    <div class="nav-item" onclick="navigate('points')"><i class="fas fa-star"></i> My Points</div>
+                    <div class="nav-item" onclick="navigate('referral')"><i class="fas fa-share-nodes"></i> Refer a
+                        Friend</div>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-label">Account</div>
+                    <div class="nav-item" onclick="navigate('profile')"><i class="fas fa-circle-user"></i> My Profile
+                    </div>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-mini" onclick="navigate('profile')">
+                    <div class="avatar">MJ</div>
+                    <div class="avatar-info">
+                        <div class="name">Marcus Johnson</div>
+                        <div class="role">Sales Person</div>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color:var(--text3);font-size:11px;margin-left:auto"></i>
+                </div>
+            </div>
+        </aside>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <div class="brand-icon-light" style="width:32px;height:32px;font-size:14px;border-radius:8px;"><i
-            class="fas fa-bolt"></i></div>
-        <span class="sidebar-brand" style="font-size:16px">Sales<span style="color:var(--accent)">App</span></span>
-        <span class="sidebar-badge">PRO</span>
-      </div>
-      <nav class="sidebar-nav">
-        <div class="nav-section">
-          <div class="nav-section-label">Overview</div>
-          <div class="nav-item active" onclick="navigate('dashboard')"><i class="fas fa-gauge-high"></i> Dashboard</div>
-        </div>
-        <div class="nav-section">
-          <div class="nav-section-label">Sales</div>
-          <div class="nav-item" onclick="navigate('products')"><i class="fas fa-box-open"></i> Browse Products</div>
-          <div class="nav-item" onclick="navigate('callbacks')"><i class="fas fa-phone-flip"></i> My Callbacks <span
-              class="nav-badge" id="cb-badge">3</span></div>
-          <div class="nav-item" onclick="navigate('orders')"><i class="fas fa-bag-shopping"></i> My Orders</div>
-        </div>
-        <div class="nav-section">
-          <div class="nav-section-label">Rewards</div>
-          <div class="nav-item" onclick="navigate('points')"><i class="fas fa-star"></i> My Points</div>
-          <div class="nav-item" onclick="navigate('referral')"><i class="fas fa-share-nodes"></i> Refer a Friend</div>
-        </div>
-        <div class="nav-section">
-          <div class="nav-section-label">Account</div>
-          <div class="nav-item" onclick="navigate('profile')"><i class="fas fa-circle-user"></i> My Profile</div>
-        </div>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="user-mini" onclick="navigate('profile')">
-          <div class="avatar">MJ</div>
-          <div class="avatar-info">
-            <div class="name">Marcus Johnson</div>
-            <div class="role">Sales Person</div>
-          </div>
-          <i class="fas fa-chevron-right" style="color:var(--text3);font-size:11px;margin-left:auto"></i>
-        </div>
-      </div>
-    </aside>
+        <!-- HEADER -->
+        <header class="header">
+            <div class="hamburger" id="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+            <span class="header-title" id="header-title">Dashboard</span>
+            <div class="header-spacer"></div>
+            <div class="points-badge"><i class="fas fa-star"></i><span id="header-pts">1,420</span> pts</div>
+            <div class="header-btn" onclick="toggleNotif()" style="position:relative">
+                <i class="fas fa-bell"></i>
+                <span class="notif-dot" id="notif-dot"></span>
+            </div>
+            <div class="header-btn" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i></div>
+        </header>
 
-    <!-- HEADER -->
-    <header class="header">
-      <div class="hamburger" id="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
-      <span class="header-title" id="header-title">Dashboard</span>
-      <div class="header-spacer"></div>
-      <div class="points-badge"><i class="fas fa-star"></i><span id="header-pts">1,420</span> pts</div>
-      <div class="header-btn" onclick="toggleNotif()" style="position:relative">
-        <i class="fas fa-bell"></i>
-        <span class="notif-dot" id="notif-dot"></span>
-      </div>
-      <div class="header-btn" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i></div>
-    </header>
+        <!-- NOTIFICATION PANEL -->
+        <div class="notif-panel" id="notif-panel">
+            <div
+                style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+                <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px">Notifications</span>
+                <button
+                    style="background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;font-weight:600"
+                    onclick="markAllRead()">Mark all read</button>
+            </div>
+            <div class="notif-item">
+                <div style="display:flex;gap:10px;align-items:flex-start">
+                    <div
+                        style="width:34px;height:34px;border-radius:8px;background:rgba(16,185,129,.1);color:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <div style="font-size:13px;font-weight:600">Sale confirmed!</div>
+                        <div style="font-size:12px;color:var(--text2)">SalesCRM Pro sold to James D.</div>
+                        <div style="font-size:11px;color:var(--text3);margin-top:3px">2h ago</div>
+                    </div>
+                </div>
+            </div>
+            <div class="notif-item">
+                <div style="display:flex;gap:10px;align-items:flex-start">
+                    <div
+                        style="width:34px;height:34px;border-radius:8px;background:rgba(245,158,11,.1);color:var(--yellow);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <div style="font-size:13px;font-weight:600">+200 pts earned</div>
+                        <div style="font-size:12px;color:var(--text2)">Referral bonus from Sarah K.</div>
+                        <div style="font-size:11px;color:var(--text3);margin-top:3px">Yesterday</div>
+                    </div>
+                </div>
+            </div>
+            <div class="notif-item">
+                <div style="display:flex;gap:10px;align-items:flex-start">
+                    <div
+                        style="width:34px;height:34px;border-radius:8px;background:rgba(99,102,241,.1);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                        <i class="fas fa-phone-flip"></i>
+                    </div>
+                    <div>
+                        <div style="font-size:13px;font-weight:600">Callback scheduled</div>
+                        <div style="font-size:12px;color:var(--text2)">Tom Bradley · AutoFlow Pro</div>
+                        <div style="font-size:11px;color:var(--text3);margin-top:3px">Mar 27</div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <!-- NOTIFICATION PANEL -->
-    <div class="notif-panel" id="notif-panel">
-      <div
-        style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-        <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px">Notifications</span>
-        <button style="background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;font-weight:600"
-          onclick="markAllRead()">Mark all read</button>
-      </div>
-      <div class="notif-item">
-        <div style="display:flex;gap:10px;align-items:flex-start">
-          <div
-            style="width:34px;height:34px;border-radius:8px;background:rgba(16,185,129,.1);color:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <i class="fas fa-check-circle"></i>
-          </div>
-          <div>
-            <div style="font-size:13px;font-weight:600">Sale confirmed!</div>
-            <div style="font-size:12px;color:var(--text2)">SalesCRM Pro sold to James D.</div>
-            <div style="font-size:11px;color:var(--text3);margin-top:3px">2h ago</div>
-          </div>
-        </div>
-      </div>
-      <div class="notif-item">
-        <div style="display:flex;gap:10px;align-items:flex-start">
-          <div
-            style="width:34px;height:34px;border-radius:8px;background:rgba(245,158,11,.1);color:var(--yellow);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <i class="fas fa-star"></i>
-          </div>
-          <div>
-            <div style="font-size:13px;font-weight:600">+200 pts earned</div>
-            <div style="font-size:12px;color:var(--text2)">Referral bonus from Sarah K.</div>
-            <div style="font-size:11px;color:var(--text3);margin-top:3px">Yesterday</div>
-          </div>
-        </div>
-      </div>
-      <div class="notif-item">
-        <div style="display:flex;gap:10px;align-items:flex-start">
-          <div
-            style="width:34px;height:34px;border-radius:8px;background:rgba(99,102,241,.1);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-            <i class="fas fa-phone-flip"></i>
-          </div>
-          <div>
-            <div style="font-size:13px;font-weight:600">Callback scheduled</div>
-            <div style="font-size:12px;color:var(--text2)">Tom Bradley · AutoFlow Pro</div>
-            <div style="font-size:11px;color:var(--text3);margin-top:3px">Mar 27</div>
-          </div>
-        </div>
-      </div>
+        <!-- MAIN -->
+        <main class="main">
+            <!-- CALLBACKS -->
+            <div class="page active" id="page-callbacks">
+                <div class="page active"
+                    style="margin: 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px">
+                    <div>
+                        <h2>My Callbacks</h2>
+                        <p>Track all customer callback requests</p>
+                    </div>
+
+                    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                        <div class="search-bar"><i class="fas fa-magnifying-glass"></i><input placeholder="Search..."
+                                id="callback-search"></div>
+                        <select id="status-filter"
+                            style="background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none">
+                            <option>All Status</option>
+                            <option>Pending</option>
+                            <option>Resolved</option>
+                        </select>
+                        <button class="btn btn-accent" id="add-callback-btn"><i class="fas fa-plus"></i> Add
+                            Callback</button>
+                    </div>
+                </div>
+                <div id="callbacks-list">
+                    <!-- Callbacks will be populated here -->
+                </div>
+                <div class="pagination" id="pagination-controls">
+                    <!-- Pagination buttons will be generated here -->
+                </div>
+            </div>
+        </main>
     </div>
 
-    <!-- MAIN -->
-    <main class="main">
-      <!-- CALLBACKS -->
-      <div class="page active" id="page-callbacks">
-        <div class="page active">
-          <div>
-            <h2>My Callbacks</h2>
-            <p>Track all customer callback requests</p>
-          </div>
-          <button class="btn btn-accent" onclick="openCallbackModal()"><i class="fas fa-plus"></i> Add Callback</button>
+    <!-- CALLBACK MODAL -->
+    <div class="overlay" id="callback-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">New Callback Request</div>
+                <button class="modal-close" onclick="closeCallbackModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="form-group" style="margin-bottom:16px"><label>Customer Name</label><input
+                    placeholder="e.g. John Smith" id="cb-cust"></div>
+            <div class="form-group" style="margin-bottom:16px"><label>Phone Number</label><input
+                    placeholder="+1 555 000 0000" id="cb-phone"></div>
+            <div class="form-group" style="margin-bottom:16px">
+                <label>Product</label>
+                <select id="cb-product">
+                    <option>SalesCRM Pro (₹299)</option>
+                    <option>DataSync AI (₹149)</option>
+                    <option>AutoFlow Pro (₹199)</option>
+                    <option>ReportBuilder X (₹99)</option>
+                    <option>SupportDesk Elite (₹249)</option>
+                    <option>FinTrack Pro (₹179)</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:16px"><label>Notes</label><textarea
+                    placeholder="Add any relevant notes…" id="cb-notes" style="min-height:80px"></textarea></div>
+            <div style="display:flex;gap:12px;margin-top:8px">
+                <button class="btn btn-accent" style="flex:1;justify-content:center" onclick="addCallback()"><i
+                        class="fas fa-plus"></i> Add Callback</button>
+                <button class="btn btn-outline" onclick="closeCallbackModal()">Cancel</button>
+            </div>
         </div>
-        <div id="callbacks-list">
-          <div class="cb-card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
-              <div style="display:flex;gap:14px;align-items:flex-start">
-                <div
-                  style="width:42px;height:42px;border-radius:10px;background:rgba(245,158,11,.1);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">
-                  <i class="fas fa-phone-flip"></i>
-                </div>
-                <div>
-                  <div style="font-size:14px;font-weight:700;margin-bottom:3px">James Donovan <span
-                      style="font-size:12px;color:var(--text3)">— +1 555 432 1000</span></div>
-                  <div style="font-size:13px;color:var(--accent);margin-bottom:4px">SalesCRM Pro ($299)</div>
-                  <div style="font-size:12px;color:var(--text2)">Requested full product demo. Very interested in
-                    enterprise plan.</div>
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-                <span style="font-size:11px;color:var(--text3)">2h ago</span>
-                <span class="badge pending">Pending</span>
-                <div style="display:flex;gap:6px">
-                  <button class="btn btn-green btn-sm" onclick="resolveCallback(this)"><i class="fas fa-check"></i>
-                    Done</button>
-                  <button class="btn btn-danger btn-sm" onclick="deleteCallback(this)"><i
-                      class="fas fa-trash"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
-              <div style="display:flex;gap:14px;align-items:flex-start">
-                <div
-                  style="width:42px;height:42px;border-radius:10px;background:rgba(245,158,11,.1);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">
-                  <i class="fas fa-phone-flip"></i>
-                </div>
-                <div>
-                  <div style="font-size:14px;font-weight:700;margin-bottom:3px">Tom Bradley <span
-                      style="font-size:12px;color:var(--text3)">— +1 555 123 4567</span></div>
-                  <div style="font-size:13px;color:var(--accent);margin-bottom:4px">AutoFlow Pro ($199)</div>
-                  <div style="font-size:12px;color:var(--text2)">Demo request. Interested in automation integrations.
-                  </div>
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-                <span style="font-size:11px;color:var(--text3)">4h ago</span>
-                <span class="badge pending">Pending</span>
-                <div style="display:flex;gap:6px">
-                  <button class="btn btn-green btn-sm" onclick="resolveCallback(this)"><i class="fas fa-check"></i>
-                    Done</button>
-                  <button class="btn btn-danger btn-sm" onclick="deleteCallback(this)"><i
-                      class="fas fa-trash"></i></button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="cb-card" style="border-color:rgba(16,185,129,.2)">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
-              <div style="display:flex;gap:14px;align-items:flex-start">
-                <div
-                  style="width:42px;height:42px;border-radius:10px;background:rgba(16,185,129,.1);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">
-                  <i class="fas fa-phone-volume"></i>
-                </div>
-                <div>
-                  <div style="font-size:14px;font-weight:700;margin-bottom:3px">Li Wei <span
-                      style="font-size:12px;color:var(--text3)">— +86 138 0000 0000</span></div>
-                  <div style="font-size:13px;color:var(--accent);margin-bottom:4px">DataSync AI ($149)</div>
-                  <div style="font-size:12px;color:var(--text2)">Pricing inquiry for 50 seats. Follow-up completed.
-                  </div>
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-                <span style="font-size:11px;color:var(--text3)">1d ago</span>
-                <span class="badge completed">Resolved</span>
-                <button class="btn btn-outline btn-sm" disabled style="opacity:.5">Done</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-    </main>
-  </div>
-
-
-  <!-- CALLBACK MODAL -->
-  <div class="overlay" id="callback-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <div class="modal-title">New Callback Request</div>
-        <button class="modal-close" onclick="closeCallbackModal()"><i class="fas fa-times"></i></button>
-      </div>
-      <div class="form-group" style="margin-bottom:16px"><label>Customer Name</label><input
-          placeholder="e.g. John Smith" id="cb-cust"></div>
-      <div class="form-group" style="margin-bottom:16px"><label>Phone Number</label><input placeholder="+1 555 000 0000"
-          id="cb-phone"></div>
-      <div class="form-group" style="margin-bottom:16px">
-        <label>Product</label>
-        <select id="cb-product">
-          <option>SalesCRM Pro ($299)</option>
-          <option>DataSync AI ($149)</option>
-          <option>AutoFlow Pro ($199)</option>
-          <option>ReportBuilder X ($99)</option>
-          <option>SupportDesk Elite ($249)</option>
-          <option>FinTrack Pro ($179)</option>
-        </select>
-      </div>
-      <div class="form-group" style="margin-bottom:16px"><label>Notes</label><textarea
-          placeholder="Add any relevant notes…" id="cb-notes" style="min-height:80px"></textarea></div>
-      <div style="display:flex;gap:12px;margin-top:8px">
-        <button class="btn btn-accent" style="flex:1;justify-content:center" onclick="addCallback()"><i
-            class="fas fa-plus"></i> Add Callback</button>
-        <button class="btn btn-outline" onclick="closeCallbackModal()">Cancel</button>
-      </div>
     </div>
-  </div>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast"><i class="fas fa-circle-check"></i> <span id="toast-msg">Done</span></div>
+    <!-- EDIT CALLBACK MODAL -->
+    <div class="overlay" id="edit-callback-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Edit Callback Request</div>
+                <button class="modal-close" onclick="closeEditCallbackModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="form-group" style="margin-bottom:16px"><label>Customer Name</label><input
+                    placeholder="e.g. John Smith" id="edit-cb-cust"></div>
+            <div class="form-group" style="margin-bottom:16px"><label>Phone Number</label><input
+                    placeholder="+1 555 000 0000" id="edit-cb-phone"></div>
+            <div class="form-group" style="margin-bottom:16px">
+                <label>Product</label>
+                <select id="edit-cb-product">
+                    <option>SalesCRM Pro (₹299)</option>
+                    <option>DataSync AI (₹149)</option>
+                    <option>AutoFlow Pro (₹199)</option>
+                    <option>ReportBuilder X (₹99)</option>
+                    <option>SupportDesk Elite (₹249)</option>
+                    <option>FinTrack Pro (₹179)</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom:16px"><label>Notes</label><textarea
+                    placeholder="Add any relevant notes…" id="edit-cb-notes" style="min-height:80px"></textarea></div>
+            <div style="display:flex;gap:12px;margin-top:8px">
+                <button class="btn btn-accent" style="flex:1;justify-content:center" onclick="updateCallback()"><i
+                        class="fas fa-save"></i> Update Callback</button>
+                <button class="btn btn-outline" onclick="closeEditCallbackModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
 
-  <script src="userAssets/js/script.js"></script>
+    <!-- TOAST -->
+    <div class="toast" id="toast"><i class="fas fa-circle-check"></i> <span id="toast-msg">Done</span></div>
 
-  </body>
+    <script>
+        let callbacks = [
+            {
+                id: 1,
+                name: 'James Donovan',
+                phone: '+1 555 432 1000',
+                product: 'SalesCRM Pro (₹299)',
+                notes: 'Requested full product demo. Very interested in enterprise plan.',
+                status: 'pending',
+                time: '2h ago'
+            },
+            {
+                id: 2,
+                name: 'Tom Bradley',
+                phone: '+1 555 123 4567',
+                product: 'AutoFlow Pro (₹199)',
+                notes: 'Demo request. Interested in automation integrations.',
+                status: 'pending',
+                time: '4h ago'
+            },
+            {
+                id: 3,
+                name: 'Li Wei',
+                phone: '+86 138 0000 0000',
+                product: 'DataSync AI (₹149)',
+                notes: 'Pricing inquiry for 50 seats. Follow-up completed.',
+                status: 'resolved',
+                time: '1d ago'
+            },
+            {
+                id: 4,
+                name: 'Sarah Kim',
+                phone: '+1 555 987 6543',
+                product: 'ReportBuilder X (₹99)',
+                notes: 'Needs customization options.',
+                status: 'pending',
+                time: '6h ago'
+            },
+            {
+                id: 5,
+                name: 'Mike Johnson',
+                phone: '+1 555 111 2222',
+                product: 'SupportDesk Elite (₹249)',
+                notes: 'Interested in API integrations.',
+                status: 'resolved',
+                time: '2d ago'
+            },
+            {
+                id: 6,
+                name: 'Anna Lee',
+                phone: '+1 555 333 4444',
+                product: 'FinTrack Pro (₹179)',
+                notes: 'Budget approval pending.',
+                status: 'pending',
+                time: '8h ago'
+            },
+            {
+                id: 7,
+                name: 'David Chen',
+                phone: '+1 555 555 5555',
+                product: 'SalesCRM Pro (₹299)',
+                notes: 'Follow-up on enterprise features.',
+                status: 'pending',
+                time: '1h ago'
+            },
+            {
+                id: 8,
+                name: 'Emma Wilson',
+                phone: '+44 20 7946 0958',
+                product: 'AutoFlow Pro (₹199)',
+                notes: 'Integration questions.',
+                status: 'resolved',
+                time: '3d ago'
+            }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 3;
+        let filteredCallbacks = [...callbacks];
+
+        function renderCallbacks() {
+            const list = document.getElementById('callbacks-list');
+            list.innerHTML = '';
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageCallbacks = filteredCallbacks.slice(start, end);
+
+            pageCallbacks.forEach(cb => {
+                const card = document.createElement('div');
+                card.className = 'cb-card';
+                if (cb.status === 'resolved') {
+                    card.style.borderColor = 'rgba(16,185,129,.2)';
+                }
+
+                const mainDiv = document.createElement('div');
+                mainDiv.style.display = 'flex';
+                mainDiv.style.justifyContent = 'space-between';
+                mainDiv.style.alignItems = 'flex-start';
+                mainDiv.style.flexWrap = 'wrap';
+                mainDiv.style.gap = '12px';
+
+                const leftDiv = document.createElement('div');
+                leftDiv.style.display = 'flex';
+                leftDiv.style.gap = '14px';
+                leftDiv.style.alignItems = 'flex-start';
+
+                const iconDiv = document.createElement('div');
+                iconDiv.style.width = '42px';
+                iconDiv.style.height = '42px';
+                iconDiv.style.borderRadius = '10px';
+                iconDiv.style.background = cb.status === 'resolved' ? 'rgba(16,185,129,.1)' : 'rgba(245,158,11,.1)';
+                iconDiv.style.color = cb.status === 'resolved' ? 'var(--green)' : 'var(--yellow)';
+                iconDiv.style.display = 'flex';
+                iconDiv.style.alignItems = 'center';
+                iconDiv.style.justifyContent = 'center';
+                iconDiv.style.fontSize = '16px';
+                iconDiv.style.flexShrink = '0';
+
+                const icon = document.createElement('i');
+                icon.className = `fas fa-${cb.status === 'resolved' ? 'phone-volume' : 'phone-flip'}`;
+                iconDiv.appendChild(icon);
+
+                const contentDiv = document.createElement('div');
+
+                const nameDiv = document.createElement('div');
+                nameDiv.style.fontSize = '14px';
+                nameDiv.style.fontWeight = '700';
+                nameDiv.style.marginBottom = '3px';
+
+                const nameText = document.createTextNode(cb.name + ' ');
+                nameDiv.appendChild(nameText);
+
+                const phoneSpan = document.createElement('span');
+                phoneSpan.style.fontSize = '12px';
+                phoneSpan.style.color = 'var(--text3)';
+                phoneSpan.textContent = '— ' + cb.phone;
+                nameDiv.appendChild(phoneSpan);
+
+                const productDiv = document.createElement('div');
+                productDiv.style.fontSize = '13px';
+                productDiv.style.color = 'var(--accent)';
+                productDiv.style.marginBottom = '4px';
+                productDiv.textContent = cb.product;
+
+                const notesDiv = document.createElement('div');
+                notesDiv.style.fontSize = '12px';
+                notesDiv.style.color = 'var(--text2)';
+                notesDiv.textContent = cb.notes;
+
+                contentDiv.appendChild(nameDiv);
+                contentDiv.appendChild(productDiv);
+                contentDiv.appendChild(notesDiv);
+
+                leftDiv.appendChild(iconDiv);
+                leftDiv.appendChild(contentDiv);
+
+                const rightDiv = document.createElement('div');
+                rightDiv.style.display = 'flex';
+                rightDiv.style.flexDirection = 'column';
+                rightDiv.style.alignItems = 'flex-end';
+                rightDiv.style.gap = '8px';
+
+                const timeSpan = document.createElement('span');
+                timeSpan.style.fontSize = '11px';
+                timeSpan.style.color = 'var(--text3)';
+                timeSpan.textContent = cb.time;
+
+                const statusSpan = document.createElement('span');
+                statusSpan.className = `badge ${cb.status}`;
+                statusSpan.textContent = cb.status === 'resolved' ? 'Resolved' : 'Pending';
+
+                const buttonsDiv = document.createElement('div');
+                buttonsDiv.style.display = 'flex';
+                buttonsDiv.style.gap = '6px';
+
+                if (cb.status === 'pending') {
+                    const doneBtn = document.createElement('button');
+                    doneBtn.className = 'btn btn-green btn-sm';
+                    doneBtn.onclick = () => resolveCallback(cb.id);
+
+                    const doneIcon = document.createElement('i');
+                    doneIcon.className = 'fas fa-check';
+                    doneBtn.appendChild(doneIcon);
+                    doneBtn.appendChild(document.createTextNode(' Done'));
+
+                    buttonsDiv.appendChild(doneBtn);
+                } else {
+                    const doneBtn = document.createElement('button');
+                    doneBtn.className = 'btn btn-outline btn-sm';
+                    doneBtn.disabled = true;
+                    doneBtn.style.opacity = '.5';
+                    doneBtn.textContent = 'Done';
+                    buttonsDiv.appendChild(doneBtn);
+                }
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn btn-outline btn-sm';
+                editBtn.onclick = () => editCallback(cb.id);
+
+                const editIcon = document.createElement('i');
+                editIcon.className = 'fas fa-edit';
+                editBtn.appendChild(editIcon);
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'btn btn-danger btn-sm';
+                deleteBtn.onclick = () => deleteCallback(cb.id);
+
+                const deleteIcon = document.createElement('i');
+                deleteIcon.className = 'fas fa-trash';
+                deleteBtn.appendChild(deleteIcon);
+
+                buttonsDiv.appendChild(editBtn);
+                buttonsDiv.appendChild(deleteBtn);
+
+                rightDiv.appendChild(timeSpan);
+                rightDiv.appendChild(statusSpan);
+                rightDiv.appendChild(buttonsDiv);
+
+                mainDiv.appendChild(leftDiv);
+                mainDiv.appendChild(rightDiv);
+
+                card.appendChild(mainDiv);
+                list.appendChild(card);
+            });
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const pagination = document.getElementById('pagination-controls');
+            pagination.innerHTML = '';
+            const totalPages = Math.ceil(filteredCallbacks.length / itemsPerPage);
+
+            if (totalPages <= 1) return;
+
+            const prevBtn = document.createElement('button');
+            prevBtn.textContent = 'Prev';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => changePage(currentPage - 1);
+            pagination.appendChild(prevBtn);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.textContent = i.toString();
+                if (i === currentPage) {
+                    btn.className = 'active';
+                }
+                btn.onclick = () => changePage(i);
+                pagination.appendChild(btn);
+            }
+
+            const nextBtn = document.createElement('button');
+            nextBtn.textContent = 'Next';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => changePage(currentPage + 1);
+            pagination.appendChild(nextBtn);
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            renderCallbacks();
+        }
+
+        function filterCallbacks(searchTerm) {
+            const statusFilter = document.getElementById('status-filter').value;
+            filteredCallbacks = callbacks.filter(cb => {
+                const matchesSearch = cb.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                      cb.product.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                      cb.notes.toLowerCase().includes(searchTerm.toLowerCase());
+                const matchesStatus = statusFilter === 'All Status' || cb.status === statusFilter.toLowerCase();
+                return matchesSearch && matchesStatus;
+            });
+            currentPage = 1;
+            renderCallbacks();
+        }
+
+        function addCallback() {
+            const name = document.getElementById('cb-cust').value;
+            const phone = document.getElementById('cb-phone').value;
+            const product = document.getElementById('cb-product').value;
+            const notes = document.getElementById('cb-notes').value;
+
+            if (!name || !phone) {
+                showToast('Please fill in customer name and phone number');
+                return;
+            }
+
+            const newCallback = {
+                id: Date.now(),
+                name,
+                phone,
+                product,
+                notes,
+                status: 'pending',
+                time: 'Just now'
+            };
+
+            callbacks.push(newCallback);
+            filteredCallbacks = [...callbacks];
+            renderCallbacks();
+            closeCallbackModal();
+            showToast('Callback added successfully');
+            updateBadge();
+        }
+
+        function resolveCallback(id) {
+            const cb = callbacks.find(c => c.id === id);
+            if (cb) {
+                cb.status = 'resolved';
+                renderCallbacks();
+                showToast('Callback resolved');
+                updateBadge();
+            }
+        }
+
+        function deleteCallback(id) {
+            callbacks = callbacks.filter(c => c.id !== id);
+            filteredCallbacks = filteredCallbacks.filter(c => c.id !== id);
+            renderCallbacks();
+            showToast('Callback deleted');
+            updateBadge();
+        }
+
+        function editCallback(id) {
+            const cb = callbacks.find(c => c.id === id);
+            if (cb) {
+                document.getElementById('edit-cb-cust').value = cb.name;
+                document.getElementById('edit-cb-phone').value = cb.phone;
+                document.getElementById('edit-cb-product').value = cb.product;
+                document.getElementById('edit-cb-notes').value = cb.notes;
+                document.getElementById('edit-callback-modal').style.display = 'flex';
+                document.getElementById('edit-callback-modal').dataset.id = id;
+            }
+        }
+
+        function updateCallback() {
+            const id = parseInt(document.getElementById('edit-callback-modal').dataset.id);
+            const cb = callbacks.find(c => c.id === id);
+            if (cb) {
+                cb.name = document.getElementById('edit-cb-cust').value;
+                cb.phone = document.getElementById('edit-cb-phone').value;
+                cb.product = document.getElementById('edit-cb-product').value;
+                cb.notes = document.getElementById('edit-cb-notes').value;
+                renderCallbacks();
+                closeEditCallbackModal();
+                showToast('Callback updated');
+            }
+        }
+
+        function openCallbackModal() {
+            document.getElementById('callback-modal').style.display = 'flex';
+        }
+
+        function closeCallbackModal() {
+            document.getElementById('callback-modal').style.display = 'none';
+            document.getElementById('cb-cust').value = '';
+            document.getElementById('cb-phone').value = '';
+            document.getElementById('cb-notes').value = '';
+        }
+
+        function closeEditCallbackModal() {
+            document.getElementById('edit-callback-modal').style.display = 'none';
+        }
+
+        function showToast(message) {
+            document.getElementById('toast-msg').textContent = message;
+            const toast = document.getElementById('toast');
+            toast.style.display = 'flex';
+            setTimeout(() => toast.style.display = 'none', 3000);
+        }
+
+        function updateBadge() {
+            const pendingCount = callbacks.filter(c => c.status === 'pending').length;
+            document.getElementById('cb-badge').textContent = pendingCount;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCallbacks();
+            updateBadge();
+
+            // Add event listeners for controls
+            document.getElementById('callback-search').addEventListener('input', function() {
+                filterCallbacks(this.value);
+            });
+
+            document.getElementById('status-filter').addEventListener('change', function() {
+                filterCallbacks(document.getElementById('callback-search').value);
+            });
+
+            document.getElementById('add-callback-btn').addEventListener('click', openCallbackModal);
+        });
+    </script>
+
+    <script src="userAssets/js/script.js"></script>
+
+</body>
 
 </html>

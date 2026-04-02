@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SalesApplication — Sales Portal</title>
+  <title>SalesApplication</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
     rel="stylesheet">
@@ -124,12 +124,12 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- MAIN -->
     <main class="main">
       <!-- ORDERS -->
       <div class="page active" id="page-orders">
-        <div class="page active">
+        <div class="page active" style="margin: 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px">
           <div>
             <h2>My Orders</h2>
             <p>All your closed sales and deals</p>
@@ -168,7 +168,7 @@
                     </div>
                   </td>
                   <td>SalesCRM Pro</td>
-                  <td style="font-weight:700;color:var(--accent)">$299</td>
+                  <td style="font-weight:700;color:var(--accent)">₹299</td>
                   <td style="color:var(--yellow);font-weight:700">+100 pts</td>
                   <td>Mar 28, 2026</td>
                   <td><span class="badge completed">Completed</span></td>
@@ -183,7 +183,7 @@
                     </div>
                   </td>
                   <td>DataSync AI</td>
-                  <td style="font-weight:700;color:var(--accent)">$149</td>
+                  <td style="font-weight:700;color:var(--accent)">₹149</td>
                   <td style="color:var(--yellow);font-weight:700">+50 pts</td>
                   <td>Mar 27, 2026</td>
                   <td><span class="badge completed">Completed</span></td>
@@ -198,7 +198,7 @@
                     </div>
                   </td>
                   <td>AutoFlow Pro</td>
-                  <td style="font-weight:700;color:var(--accent)">$199</td>
+                  <td style="font-weight:700;color:var(--accent)">₹199</td>
                   <td style="color:var(--yellow);font-weight:700">+70 pts</td>
                   <td>Mar 26, 2026</td>
                   <td><span class="badge pending">Pending</span></td>
@@ -213,7 +213,7 @@
                     </div>
                   </td>
                   <td>ReportBuilder X</td>
-                  <td style="font-weight:700;color:var(--red)">$99</td>
+                  <td style="font-weight:700;color:var(--red)">₹99</td>
                   <td style="color:var(--text3)">— pts</td>
                   <td>Mar 25, 2026</td>
                   <td><span class="badge cancelled">Cancelled</span></td>
@@ -228,7 +228,7 @@
                     </div>
                   </td>
                   <td>SalesCRM Pro</td>
-                  <td style="font-weight:700;color:var(--accent)">$299</td>
+                  <td style="font-weight:700;color:var(--accent)">₹299</td>
                   <td style="color:var(--yellow);font-weight:700">+100 pts</td>
                   <td>Mar 24, 2026</td>
                   <td><span class="badge completed">Completed</span></td>
@@ -269,12 +269,12 @@
       <div class="form-group" style="margin-bottom:16px">
         <label>Product</label>
         <select id="cb-product">
-          <option>SalesCRM Pro ($299)</option>
-          <option>DataSync AI ($149)</option>
-          <option>AutoFlow Pro ($199)</option>
-          <option>ReportBuilder X ($99)</option>
-          <option>SupportDesk Elite ($249)</option>
-          <option>FinTrack Pro ($179)</option>
+          <option>SalesCRM Pro (₹299)</option>
+          <option>DataSync AI (₹149)</option>
+          <option>AutoFlow Pro (₹199)</option>
+          <option>ReportBuilder X (₹99)</option>
+          <option>SupportDesk Elite (₹249)</option>
+          <option>FinTrack Pro (₹179)</option>
         </select>
       </div>
       <div class="form-group" style="margin-bottom:16px"><label>Notes</label><textarea
