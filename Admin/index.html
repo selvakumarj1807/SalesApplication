@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesApplication</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" style="display:flex;">
+    <div class="login-wrap">
+      <div class="login-left">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:60px;position:relative;z-index:1">
+          <div class="brand-icon"><i class="fas fa-bolt"></i></div>
+          <div class="brand-name">Sales<span>App</span></div>
+        </div>
+        <div class="login-card">
+          <h1>Admin Portal</h1>
+          <p>Sign in to manage your sales ecosystem</p>
+          <div class="field-group">
+            <label>Email Address</label>
+            <div class="field-input"><i class="fas fa-envelope"></i><input type="email"
+                placeholder="admin@SalesApplication.com" value="admin@SalesApplication.com"></div>
+          </div>
+          <div class="field-group">
+            <label>Password</label>
+            <div class="field-input"><i class="fas fa-lock"></i><input type="password" placeholder="••••••••"
+                value="password"></div>
+          </div>
+          <button class="btn-primary" onclick="doLogin()"><i class="fas fa-arrow-right-to-bracket"
+              style="margin-right:8px"></i>Sign In to Admin</button>
+          <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text3)">Forgot password? <a href="#"
+              style="color:var(--accent);text-decoration:none">Reset here</a></p>
+        </div>
+      </div>
+      <div class="login-right">
+        <p class="login-tagline">Manage your<br><span>sales force</span> from<br>one powerful hub</p>
+        <div class="login-stats">
+          <div class="stat-card">
+            <div class="val">142</div>
+            <div class="lbl">Sales Persons</div>
+          </div>
+          <div class="stat-card">
+            <div class="val">$2.4M</div>
+            <div class="lbl">Total Revenue</div>
+          </div>
+          <div class="stat-card">
+            <div class="val">3,891</div>
+            <div class="lbl">Products Sold</div>
+          </div>
+          <div class="stat-card">
+            <div class="val">98%</div>
+            <div class="lbl">Uptime</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function doLogin() {
+      // You can add validation here if needed
+
+      // Redirect to dashboard page
+      window.location.href = "admin-dashboard.html";
+    }
+  </script>
+</body>
+
+</html>

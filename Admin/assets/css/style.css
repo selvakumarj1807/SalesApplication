@@ -20,7 +20,7 @@
     --radius: 14px;
     --radius-sm: 8px;
 }
-
+ 
 * {
     margin: 0;
     padding: 0;
@@ -92,7 +92,7 @@ body {
 }
 
 .brand-name {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 24px;
     font-weight: 800;
     letter-spacing: -.5px;
@@ -116,7 +116,7 @@ body {
 }
 
 .login-card h1 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 28px;
     font-weight: 700;
     margin-bottom: 6px
@@ -205,7 +205,7 @@ body {
 }
 
 .login-tagline {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 22px;
     font-weight: 700;
     text-align: center;
@@ -235,7 +235,7 @@ body {
 }
 
 .stat-card .val {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 28px;
     font-weight: 800;
     color: var(--accent)
@@ -290,7 +290,7 @@ body {
 }
 
 .sidebar-brand {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 18px;
     font-weight: 800;
     color: var(--text)
@@ -444,7 +444,7 @@ body {
 }
 
 .header-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 18px;
     font-weight: 700
 }
@@ -556,7 +556,7 @@ body {
 }
 
 .card-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 4px
@@ -617,7 +617,7 @@ body {
 }
 
 .stat-tile-val {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 28px;
     font-weight: 800;
     margin-bottom: 4px
@@ -857,8 +857,8 @@ tbody td {
 
 /* PROFILE */
 .profile-cover {
-    height: 160px;
-    background: linear-gradient(135deg, #431407, #7c2d12, #431407);
+    /*height: 160px;
+    background: linear-gradient(135deg, #431407, #7c2d12, #431407);*/
     border-radius: var(--radius) var(--radius) 0 0;
     position: relative;
     overflow: hidden
@@ -948,7 +948,7 @@ tbody td {
 }
 
 .product-card-name {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 6px
@@ -1127,7 +1127,7 @@ tbody td {
 }
 
 .modal-title {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 20px;
     font-weight: 700
 }
@@ -1195,7 +1195,7 @@ tbody td {
 }
 
 .page-header h2 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 20px;
     font-weight: 700
 }
